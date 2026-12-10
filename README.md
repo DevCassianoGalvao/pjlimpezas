@@ -18,6 +18,4 @@ cp -a dist/. ..            # copia o resultado para a raiz do repositório
 
 ## Pendências
 - Fotos reais de antes/depois do Instagram @posobrajaragua (espaços marcados com `data-foto`).
-- Link oficial do Perfil da Empresa no Google (`CO["google"]` e `sameAs`).
 - ID do Google Tag Manager (snippet comentado no `<head>`).
-- E-mail comercial, se existir.

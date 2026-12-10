@@ -18,8 +18,8 @@ CO = {
     "cnpj": "59.280.943/0001-68",
     "tel": "(47) 99945-0287", "tel_e164": "+5547999450287", "wa": "5547999450287",
     "insta": "https://www.instagram.com/posobrajaragua/", "insta_user": "@posobrajaragua",
-    # PENDENTE: trocar pelo link de compartilhamento do Perfil da Empresa no Google (maps.app.goo.gl/...)
-    "google": "https://www.google.com/maps/search/?api=1&query=PJ%20Limpezas%20Jaragu%C3%A1%20do%20Sul",
+    "google": "https://maps.app.goo.gl/rKa7herC1k2gfRDT6",  # link oficial do Perfil da Empresa no Google
+    "email": "posobrajaraguaja@gmail.com",
     "nota": "4,9", "nota_num": "4.9", "avaliacoes": "107", "fundacao": "2023-02",
 }
 CIDADES = ["Jaraguá do Sul", "Joinville", "Araquari", "Balneário Piçarras", "Barra Velha", "Campo Alegre", "Corupá",
@@ -145,7 +145,7 @@ def ld_graph():
         "areaServed": [{"@type": "City", "name": c, "containedInPlace": {"@type": "State", "name": "Santa Catarina"}} for c in CIDADES],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "18:00"}],
         "specialOpeningHoursSpecification": [{"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d, "opens": "00:00", "closes": "00:00"} for d in FECHADO_ISO],
-        "sameAs": [CO["insta"]],  # PENDENTE: acrescentar o link oficial do Perfil da Empresa no Google
+        "sameAs": [CO["insta"], CO["google"]], "email": CO["email"],
         "aggregateRating": {"@type": "AggregateRating", "ratingValue": CO["nota_num"], "reviewCount": CO["avaliacoes"], "bestRating": "5"},
         "knowsLanguage": "pt-BR",
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Serviços de limpeza", "itemListElement": [{"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/#servico-{i+1}"}} for i in range(9)]},
@@ -242,6 +242,7 @@ def footer(home=""):
     </ul></div>
     <div><h3>Empresa</h3><ul>
       <li class="fi-row">{ico("building-2")}<span>PJ Soluções em Limpeza Pós Obra<br>CNPJ {CO['cnpj']}</span></li>
+      <li class="fi-row">{ico("mail")}<a href="mailto:{CO['email']}" data-loc="footer">{CO['email']}</a></li>
       <li class="fi-row">{ico("map-pin")}<span>Base em Jaraguá do Sul/SC · atende 14 cidades de SC</span></li>
       <li class="fi-row">{ico("star")}<a href="{CO['google']}" target="_blank" rel="noopener">Perfil no Google · nota {CO['nota']}</a></li>
     </ul></div>
@@ -410,6 +411,7 @@ def landing():
       <li>{ico("phone")}<div><b>Telefone</b><a href="tel:{CO['tel_e164']}" data-loc="contato">{CO['tel']}</a></div></li>
       <li>{ico("clock")}<div><b>Horário</b><span>Todos os dias, 07:00 às 18:00, com agendamento<br><small>Fechado em 24/12, 25/12, 31/12 e 01/01</small></span></div></li>
       <li>{ico("wallet")}<div><b>Pagamento</b><span>Pix, cartão e dinheiro</span></div></li>
+      <li>{ico("mail")}<div><b>E-mail</b><a href="mailto:{CO['email']}" data-loc="contato">{CO['email']}</a></div></li>
       <li>{ico("instagram")}<div><b>Instagram</b><a href="{CO['insta']}" target="_blank" rel="noopener">{CO['insta_user']}</a></div></li>
     </ul>
   </div>
@@ -432,7 +434,7 @@ def landing():
   <details class="privacy glass">
     <summary>{ico("shield-check")}Política de privacidade<span class="pm">{ico("chevron-down")}</span></summary>
     <div class="prose-dark">
-      <p><b>Quem somos.</b> Este site pertence à PJ Soluções em Limpeza Pós Obra (PJ Limpezas), CNPJ {CO['cnpj']}, de Jaraguá do Sul/SC. Contato: WhatsApp {CO['tel']}.</p>
+      <p><b>Quem somos.</b> Este site pertence à PJ Soluções em Limpeza Pós Obra (PJ Limpezas), CNPJ {CO['cnpj']}, de Jaraguá do Sul/SC. Contato: WhatsApp {CO['tel']} e e-mail {CO['email']}.</p>
       <p><b>Formulário.</b> O formulário de orçamento não armazena dados no site. Ao enviar, as informações preenchidas (nome, telefone, cidade, serviço e mensagem) são abertas no seu WhatsApp para que você mesmo envie a mensagem. Os dados recebidos são usados apenas para responder ao pedido, montar o orçamento e agendar o serviço, e não são vendidos nem compartilhados para fins de marketing.</p>
       <p><b>Medição de acesso.</b> O site pode usar o Google Analytics 4, por meio do Google Tag Manager, para medir visitas e cliques. Essas ferramentas usam cookies e coletam dados de navegação de forma agregada; você pode bloquear cookies no seu navegador.</p>
       <p><b>Seus direitos.</b> Nos termos da LGPD (Lei nº 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus dados pelo WhatsApp {CO['tel']}. Última atualização: dezembro de 2026.</p>
@@ -472,6 +474,8 @@ def llms_txt():
          "- Cidade-base: Jaraguá do Sul, Santa Catarina, Brasil (empresa de área de atendimento, sem endereço para atendimento presencial)",
          "- Empresa aberta em fevereiro de 2023; empresa de empreendedoras",
          "- WhatsApp e telefone: (47) 99945-0287 — https://wa.me/5547999450287",
+         f"- E-mail: {CO['email']}",
+         f"- Perfil no Google: {CO['google']}",
          f"- Site: {DOMAIN}/",
          f"- Instagram: {CO['insta']} ({CO['insta_user']})",
          "- Horário: todos os dias, das 07:00 às 18:00, com agendamento",
