@@ -1,0 +1,7 @@
+{
+  "name": "pjlimpezas-fonte",
+  "private": true,
+  "description": "Gerador da landing page da PJ Limpezas",
+  "scripts": { "build": "python3 build.py dist" },
+  "dependencies": { "lucide-static": "^1.0.0", "@fontsource-variable/plus-jakarta-sans": "^5.0.0" }
+}
