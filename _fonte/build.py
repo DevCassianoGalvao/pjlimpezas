@@ -25,7 +25,6 @@ CO = {
 CIDADES = ["Jaraguá do Sul", "Joinville", "Araquari", "Balneário Piçarras", "Barra Velha", "Campo Alegre", "Corupá",
            "Guaramirim", "Massaranduba", "Penha", "Pomerode", "São Bento do Sul", "Schroeder", "Timbó"]
 assert len(CIDADES) == 14
-FECHADO_ISO = ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]
 
 # Os 9 serviços do GBP, na ordem e com a descrição EXATA da Seção 4 do escopo (não editar o texto).
 SERVICOS = [
@@ -45,8 +44,7 @@ DIFERENCIAIS = [
     ("users", "Equipe treinada", "Profissionais preparados para cada tipo de limpeza, do pós-obra à rotina do dia a dia."),
     ("spray-can", "Equipamentos e produtos profissionais", "Material adequado para cada superfície: piso, vidro, bancada e banheiro."),
     ("timer", "Agilidade na entrega", "O imóvel fica pronto para uso sem atrasar a mudança, a inauguração ou a entrega da obra."),
-    ("badge-check", "Qualidade garantida", "Limpeza feita com atenção aos detalhes, em cada ambiente."),
-    ("heart-handshake", "Satisfação garantida", "Atendimento próximo, do primeiro contato no WhatsApp até a entrega."),
+    ("badge-check", "Qualidade e satisfação garantidas", "Limpeza feita com atenção aos detalhes e atendimento próximo, do primeiro contato até a entrega."),
     ("calendar-check", "Compromisso com prazos", "A data e o horário combinados no agendamento são cumpridos."),
 ]
 
@@ -55,8 +53,6 @@ FAQ = [
     ("Quanto custa uma limpeza pós-obra em Jaraguá do Sul?",
      "Não existe tabela de preços e o orçamento não é feito por metro quadrado. Cada orçamento é individual, por obra ou serviço, e depende do tamanho do imóvel, do que precisa ser feito e da urgência. O orçamento é feito pelo WhatsApp (47) 99945-0287, com agendamento."),
     ("Quais formas de pagamento a PJ Limpezas aceita?", "A PJ Limpezas aceita Pix, cartão e dinheiro."),
-    ("A PJ Limpezas funciona no Natal e no Ano Novo?",
-     "Não. A empresa fica fechada, sem atendimento, nos dias 24/12, 25/12, 31/12 e 01/01. Nos demais dias, o atendimento é todos os dias, das 07:00 às 18:00."),
     ("A PJ Limpezas faz pintura?",
      "Não. Pintura não é um serviço da PJ Limpezas; para esse tipo de trabalho a empresa conta com parceiros. A especialidade da PJ Limpezas é a limpeza, com foco em limpeza pós-obra."),
     ("Quais cidades a PJ Limpezas atende?",
@@ -66,7 +62,7 @@ FAQ = [
     ("Quais serviços a PJ Limpezas faz?",
      "A especialidade é a limpeza pós-obra. A PJ Limpezas também faz limpeza residencial, comercial, de condomínio, detalhada, padrão, de escritórios e locais de trabalho, limpeza relacionada a mudanças e limpeza interna e externa de janelas."),
     ("Precisa agendar a limpeza?",
-     "Sim. O atendimento da PJ Limpezas é sempre com agendamento, todos os dias das 07:00 às 18:00. A data é combinada pelo WhatsApp (47) 99945-0287."),
+     "Sim. O atendimento da PJ Limpezas é sempre com agendamento. A data e o horário são combinados pelo WhatsApp (47) 99945-0287."),
     ("A PJ Limpezas faz limpeza pós-obra para construtoras e imóveis comerciais?",
      "Sim. A PJ Limpezas faz limpeza pós-obra em imóveis residenciais e comerciais, para proprietários, construtoras, engenheiros, arquitetos e imobiliárias que precisam entregar o imóvel pronto para uso."),
     ("Vocês fazem limpeza de vidros em altura e limpeza de condomínio?",
@@ -75,7 +71,7 @@ FAQ = [
      "Chame a PJ Limpezas no WhatsApp (47) 99945-0287 e informe a cidade, o tipo de imóvel e o serviço que você precisa. O orçamento é individual e a limpeza é feita com agendamento."),
 ]
 
-NAV = [("servicos", "Serviços"), ("sobre", "Sobre"), ("como-funciona", "Como funciona"),
+NAV = [("servicos", "Serviços"), ("antes-e-depois", "Antes e depois"), ("sobre", "Sobre"), ("como-funciona", "Como funciona"),
        ("area-de-atendimento", "Área de atendimento"), ("faq", "Dúvidas"), ("contato", "Contato")]
 
 # ---------------------------------------------------------------- utilitários
@@ -144,7 +140,6 @@ def ld_graph():
         "address": {"@type": "PostalAddress", "addressLocality": "Jaraguá do Sul", "addressRegion": "SC", "addressCountry": "BR"},
         "areaServed": [{"@type": "City", "name": c, "containedInPlace": {"@type": "State", "name": "Santa Catarina"}} for c in CIDADES],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "18:00"}],
-        "specialOpeningHoursSpecification": [{"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d, "opens": "00:00", "closes": "00:00"} for d in FECHADO_ISO],
         "sameAs": [CO["insta"], CO["google"]], "email": CO["email"],
         "aggregateRating": {"@type": "AggregateRating", "ratingValue": CO["nota_num"], "reviewCount": CO["avaliacoes"], "bestRating": "5"},
         "knowsLanguage": "pt-BR",
@@ -162,7 +157,7 @@ def head(title, desc, ld, noindex=False, absolute=False):
     A = lambda p: asset(p, absolute)
     graph = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>' if ld else ""
     robots = "noindex" if noindex else "index,follow,max-image-preview:large"
-    preload_hero = "" if noindex else f'<link rel="preload" as="image" href="{A("assets/img/limpeza-pos-obra-jaragua-do-sul.webp")}" imagesrcset="{A("assets/img/limpeza-pos-obra-jaragua-do-sul-560.webp")} 560w, {A("assets/img/limpeza-pos-obra-jaragua-do-sul.webp")} 900w" imagesizes="(max-width: 920px) 90vw, 520px" fetchpriority="high">'
+    preload_hero = "" if noindex else f'<link rel="preload" as="image" href="{A("assets/img/limpeza-pos-obra-apartamento-cozinha.webp")}" fetchpriority="high">'
     return f'''<!doctype html>
 <html lang="pt-BR" class="no-js">
 <head>
@@ -198,7 +193,7 @@ def head(title, desc, ld, noindex=False, absolute=False):
 
 def header(home=""):
     links = "".join(f'<a href="{home}#{a}">{t}</a>' for a, t in NAV)
-    mlinks = "".join(f'<a class="m" href="{home}#{a}">{ico(i)}{t}</a>' for (a, t), i in zip(NAV, ["sparkles", "hand-heart", "route", "map-pin", "circle-help", "message-circle-more"]))
+    mlinks = "".join(f'<a class="m" href="{home}#{a}">{ico(i)}{t}</a>' for (a, t), i in zip(NAV, ["sparkles", "images", "hand-heart", "route", "map-pin", "circle-help", "message-circle-more"]))
     logo = asset("assets/img/logo-pj-limpezas-160.webp", bool(home))
     return f'''<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="header"><div class="container"><div class="header-bar">
@@ -226,7 +221,7 @@ def footer(home=""):
   <div class="footer-grid">
     <div>
       <img class="footer-logo" src="{asset('assets/img/logo-pj-limpezas-branco.webp', bool(home))}" width="132" height="137" alt="PJ Soluções em Limpeza" loading="lazy">
-      <p>PJ Soluções em Limpeza Pós Obra. Especialistas em limpeza pós-obra em Jaraguá do Sul/SC, com atendimento residencial e comercial em 14 cidades de Santa Catarina.</p>
+      <p>PJ Soluções em Limpeza Pós Obra. Especialistas em limpeza pós-obra em Jaraguá do Sul/SC, com atendimento residencial e comercial.</p>
       <div class="social">
         <a href="{CO['insta']}" target="_blank" rel="noopener" aria-label="Instagram {CO['insta_user']}">{ico("instagram")}</a>
         <a href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp" data-loc="footer">{WA_SVG}</a>
@@ -234,21 +229,19 @@ def footer(home=""):
       </div>
     </div>
     <div><h3>Navegação</h3><ul>{anchors}</ul></div>
-    <div><h3>Atendimento</h3><ul>
+    <div><h3>Contato</h3><ul>
       <li class="fi-row">{ico("phone")}<a href="tel:{CO['tel_e164']}" data-loc="footer">{CO['tel']}</a></li>
-      <li class="fi-row">{ico("clock")}<span>Todos os dias, 07:00 às 18:00, com agendamento</span></li>
-      <li class="fi-row">{ico("calendar-x")}<span>Fechado em 24/12, 25/12, 31/12 e 01/01</span></li>
-      <li class="fi-row">{ico("wallet")}<span>Pix, cartão e dinheiro</span></li>
+      <li class="fi-row">{ico("mail")}<a href="mailto:{CO['email']}" data-loc="footer">{CO['email']}</a></li>
+      <li class="fi-row">{ico("instagram")}<a href="{CO['insta']}" target="_blank" rel="noopener">{CO['insta_user']}</a></li>
     </ul></div>
     <div><h3>Empresa</h3><ul>
       <li class="fi-row">{ico("building-2")}<span>PJ Soluções em Limpeza Pós Obra<br>CNPJ {CO['cnpj']}</span></li>
-      <li class="fi-row">{ico("mail")}<a href="mailto:{CO['email']}" data-loc="footer">{CO['email']}</a></li>
-      <li class="fi-row">{ico("map-pin")}<span>Base em Jaraguá do Sul/SC · atende 14 cidades de SC</span></li>
-      <li class="fi-row">{ico("star")}<a href="{CO['google']}" target="_blank" rel="noopener">Perfil no Google · nota {CO['nota']}</a></li>
+      <li class="fi-row">{ico("map-pin")}<span>Jaraguá do Sul/SC</span></li>
+      <li class="fi-row">{ico("star")}<a href="{CO['google']}" target="_blank" rel="noopener">Perfil no Google</a></li>
     </ul></div>
   </div>
   <div class="footer-bottom">
-    <span>© <span data-year>2026</span> PJ Limpezas · PJ Soluções em Limpeza Pós Obra · CNPJ {CO['cnpj']}</span>
+    <span>© <span data-year>2026</span> PJ Limpezas</span>
     <span><a href="{home}#privacidade">Política de privacidade</a></span>
   </div>
 </div></footer>
@@ -260,12 +253,11 @@ def landing():
     for i, (msg, nome, icon, desc) in enumerate(SERVICOS):
         feat = i == 0
         cards.append(f'''<article class="svc-card{" is-feature" if feat else ""} reveal">{'<span class="tag">Especialidade</span>' if feat else ""}
-  <span class="si">{ico(icon)}</span><h3>{e(nome)}</h3><p>{e(desc)}</p>
-  <a class="link-arrow" href="{wa(msg)}" target="_blank" rel="noopener" data-loc="servico-{i+1}">Pedir orçamento{ico("arrow-right")}</a></article>''')
+  <span class="si">{ico(icon)}</span><h3>{e(nome)}</h3><p>{e(desc)}</p></article>''')
 
     steps = [("message-circle-more", "Chame no WhatsApp", "Conte a cidade, o tipo de imóvel e o serviço que você precisa."),
              ("clipboard-list", "Orçamento individual", "Cada obra ou serviço tem seu orçamento: sem tabela de preços e sem cobrança por metro quadrado."),
-             ("calendar-check", "Agendamento", "A data é combinada com você. Atendimento todos os dias, das 07:00 às 18:00."),
+             ("calendar-check", "Agendamento", "A data e o horário são combinados com você, conforme a agenda da equipe."),
              ("sparkles", "Imóvel pronto", "Entregamos o espaço limpo, pronto para morar, trabalhar ou entregar.")]
     steps_html = '<ol class="steps">' + "".join(
         f'<li class="step reveal"><div class="num"><b>PASSO {i+1:02d}</b><span class="si">{ico(ic)}</span></div><h3>{t}</h3><p>{d}</p></li>'
@@ -284,9 +276,13 @@ def landing():
         ("limpeza-pos-obra-terraco", 540, "Terraço com piso e guarda-corpo de vidro limpos pela PJ Limpezas", "Terraço"),
     ]
     gallery = "".join(f'<li class="reveal"><figure><img src="assets/img/{f}.webp" width="{w}" height="{w*5//4}" loading="lazy" decoding="async" alt="{e(alt)}"><figcaption>{e(cap)}</figcaption></figure></li>' for f, w, alt, cap in GALERIA)
-    hero_img = (f'<img src="assets/img/limpeza-pos-obra-jaragua-do-sul.webp" srcset="assets/img/limpeza-pos-obra-jaragua-do-sul-560.webp 560w, assets/img/limpeza-pos-obra-jaragua-do-sul.webp 900w" '
-                f'sizes="(max-width: 920px) 90vw, 520px" width="900" height="1350" fetchpriority="high" decoding="async" '
-                f'alt="Profissional de limpeza usando vaporizador em janela de vidro durante limpeza pós-obra">')
+    hero_img = ('<img src="assets/img/limpeza-pos-obra-apartamento-cozinha.webp" width="720" height="900" fetchpriority="high" decoding="async" '
+                'alt="Cozinha e sala de jantar de apartamento com piso brilhando após limpeza pós-obra da PJ Limpezas">')
+    def pair(key, cap, alt):
+        return (f'<figure class="pair reveal"><div class="pair-imgs">'
+                f'<div><img src="assets/img/antes-depois-{key}-antes.webp" width="720" height="720" loading="lazy" decoding="async" alt="{e(alt)} antes da limpeza"><span class="lbl">Antes</span></div>'
+                f'<div><img src="assets/img/antes-depois-{key}-depois.webp" width="720" height="720" loading="lazy" decoding="async" alt="{e(alt)} depois da limpeza"><span class="lbl is-after">Depois</span></div>'
+                f'</div><figcaption>{e(cap)}</figcaption></figure>')
 
     body = f'''
 <section class="hero" id="inicio"><div class="container hero-grid">
@@ -294,31 +290,20 @@ def landing():
   <div>
     <a class="badge glass" href="{CO['google']}" target="_blank" rel="noopener"><span class="stars">{STARS5}</span>Nota {CO['nota']} no Google · {CO['avaliacoes']} avaliações</a>
     <h1 class="h1">Limpeza <span class="grad">pós-obra</span> em Jaraguá do Sul</h1>
-    <p class="lead">Terminou a obra ou a reforma? A gente deixa tudo brilhando. A PJ Limpezas é especialista em limpeza pós-obra em Jaraguá do Sul e atende 14 cidades de Santa Catarina, com orçamento individual pelo WhatsApp.</p>
+    <p class="lead">Terminou a obra ou a reforma? A gente deixa tudo brilhando. A PJ Limpezas é especialista em limpeza pós-obra em Jaraguá do Sul e região, com orçamento individual pelo WhatsApp.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="{wa('limpeza pós-obra')}" target="_blank" rel="noopener" data-loc="hero">{WA_SVG}Pedir orçamento no WhatsApp</a>
       <a class="btn btn-ghost" href="#servicos">Ver serviços{ico("arrow-down")}</a>
     </div>
     <ul class="hero-meta">
-      <li>{ico("clock")}Todos os dias, 07h às 18h</li>
       <li>{ico("calendar-check")}Atendimento com agendamento</li>
-      <li>{ico("map-pin")}14 cidades em SC</li>
+      <li>{ico("building-2")}Residencial e comercial</li>
     </ul>
   </div>
   <div class="hero-visual">
     <div class="hero-photo is-img">{hero_img}</div>
-    <div class="float-card glass fc-1"><span class="fi">{ico("hard-hat")}</span><span>Especialistas em pós-obra<small>Residencial e comercial</small></span></div>
+    <div class="float-card glass fc-1"><span class="fi">{ico("hard-hat")}</span><span>Especialistas em pós-obra<small>Trabalho real da equipe</small></span></div>
     <div class="float-card glass fc-2"><span class="fi">{ico("sparkles")}</span><span>Pronto para morar<small>ou para entregar</small></span></div>
-    <div class="float-card glass fc-3"><span class="fi">{ico("star")}</span><span><span class="big">{CO['nota']}</span><small>{CO['avaliacoes']} avaliações no Google</small></span></div>
-  </div>
-</div></section>
-
-<section class="trust" aria-label="Destaques"><div class="container">
-  <div class="trust-grid glass reveal">
-    <div class="trust-item"><span class="ti">{ico("star")}</span><div><strong>{CO['nota']} no Google</strong><span>{CO['avaliacoes']} avaliações</span></div></div>
-    <div class="trust-item"><span class="ti">{ico("badge-check")}</span><div><strong>Desde 2023</strong><span>Empresa de empreendedoras</span></div></div>
-    <div class="trust-item"><span class="ti">{ico("map-pin")}</span><div><strong>14 cidades</strong><span>Norte e litoral de SC</span></div></div>
-    <div class="trust-item"><span class="ti">{ico("clock")}</span><div><strong>Todos os dias</strong><span>07:00 às 18:00</span></div></div>
   </div>
 </div></section>
 
@@ -329,7 +314,6 @@ def landing():
     <p class="lead">Nove serviços de limpeza para residências, comércios, escritórios e condomínios em Jaraguá do Sul e região. A especialidade é a limpeza pós-obra.</p>
   </div>
   <div class="svc-grid">{"".join(cards)}</div>
-  {sec_cta(loc="fim-servicos")}
 </div></section>
 
 <section class="section" aria-labelledby="t-pos"><div class="container split">
@@ -338,21 +322,22 @@ def landing():
     <h2 class="h2 mt-4" id="t-pos">Obra terminada. <span class="grad">Imóvel pronto para uso.</span></h2>
     <p class="lead mt-5">A limpeza pós-obra é o que a PJ Limpezas faz de melhor: remoção de pó fino e resíduos, limpeza de pisos, vidros, bancadas e banheiros, deixando o imóvel pronto para morar ou entregar.</p>
     <p class="muted mt-4">Para proprietários, construtoras, engenheiros, arquitetos e imobiliárias, em imóveis residenciais e comerciais.</p>
-    <div class="btn-row mt-6"><a class="btn btn-primary" href="{wa('limpeza pós-obra')}" target="_blank" rel="noopener" data-loc="pos-obra">{WA_SVG}Orçar limpeza pós-obra</a></div>
   </div>
-  <figure class="real-photo reveal">
-    <img src="assets/img/limpeza-pos-obra-apartamento-cozinha.webp" width="720" height="900" loading="lazy" decoding="async" alt="Cozinha e sala de jantar de apartamento após limpeza pós-obra da PJ Limpezas, com piso brilhando">
-    <figcaption><span class="chip is-main">{ico("sparkles")}Resultado real</span>Apartamento após a limpeza pós-obra da PJ Limpezas</figcaption>
-  </figure>
+  {pair("piso", "Piso: antes e depois da limpeza pós-obra", "Piso cerâmico")}
 </div></section>
 
-<section class="section" id="trabalhos" style="padding-top:0"><div class="container">
+<section class="section" id="antes-e-depois" style="padding-top:0"><div class="container">
   <div class="section-head reveal">
-    <span class="eyebrow">{ico("images")}Trabalhos reais</span>
-    <h2 class="h2">Resultados que falam <span class="grad">por si</span></h2>
-    <p class="lead">Imóveis entregues pela equipe da PJ Limpezas. Veja mais no Instagram <a href="{CO['insta']}" target="_blank" rel="noopener" style="color:var(--aqua);font-weight:700">{CO['insta_user']}</a>.</p>
+    <span class="eyebrow">{ico("images")}Antes e depois</span>
+    <h2 class="h2">A diferença <span class="grad">de quem é especialista</span></h2>
+    <p class="lead">Trabalhos reais da PJ Limpezas. Veja mais no Instagram <a href="{CO['insta']}" target="_blank" rel="noopener" style="color:var(--aqua);font-weight:700">{CO['insta_user']}</a>.</p>
   </div>
-  <ul class="gallery-real">{gallery}</ul>
+  <div class="ad-grid">
+    {pair("parede-mofo", "Parede com mofo: antes e depois", "Parede com mofo")}
+    <figure class="pair reveal"><div class="pair-single"><img src="assets/img/antes-depois-vidros-escada.webp" width="900" height="900" loading="lazy" decoding="async" alt="Vidros e escada de casa após limpeza pós-obra da PJ Limpezas"></div><figcaption>Vidros e escada: a diferença PJ</figcaption></figure>
+  </div>
+  <h3 class="h3 mt-7" style="margin-bottom:16px">Mais trabalhos</h3>
+  <div class="gallery-wrap"><ul class="gallery-real">{gallery}</ul><p class="swipe-hint">{ico("hand")}Arraste para ver mais{ico("arrow-right")}</p></div>
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="container">
@@ -369,16 +354,15 @@ def landing():
     <span class="eyebrow">{ico("hand-heart")}Sobre a PJ Limpezas</span>
     <h2 class="h2 mt-4">Limpeza com qualidade e eficiência, <span class="grad">desde 2023</span></h2>
     <p class="mt-5">A PJ Limpezas, ou PJ Soluções em Limpeza Pós Obra, é uma empresa especializada em limpeza de Jaraguá do Sul/SC, aberta em fevereiro de 2023, que atende áreas residenciais e comerciais. A especialidade é a limpeza pós-obra: deixar pronto para uso o imóvel que acabou de passar por uma obra ou reforma.</p>
-    <p>Também fazemos a manutenção de residências e de ambientes corporativos, além de serviços externos, sempre com qualidade e eficiência. Somos uma empresa de empreendedoras, com nota {CO['nota']} no Google em {CO['avaliacoes']} avaliações de clientes.</p>
+    <p>Também fazemos a manutenção de residências e de ambientes corporativos, além de serviços externos, sempre com qualidade e eficiência. Somos uma empresa de empreendedoras.</p>
   </div>
   <div class="reveal">
     <div class="contact-grid">
       <div class="contact-card"><span class="ci">{ico("calendar-check")}</span><div><b>Desde</b><p>Fevereiro de 2023</p></div></div>
-      <div class="contact-card"><span class="ci">{ico("star")}</span><div><b>Google</b><p>Nota {CO['nota']} · {CO['avaliacoes']} avaliações</p></div></div>
-      <div class="contact-card"><span class="ci">{ico("map-pin")}</span><div><b>Atendimento</b><p>14 cidades de SC</p></div></div>
+      <div class="contact-card"><span class="ci">{ico("hard-hat")}</span><div><b>Especialidade</b><p>Limpeza pós-obra</p></div></div>
+      <div class="contact-card"><span class="ci">{ico("building-2")}</span><div><b>Atende</b><p>Residencial e comercial</p></div></div>
       <div class="contact-card"><span class="ci">{ico("hand-heart")}</span><div><b>Quem somos</b><p>Empresa de empreendedoras</p></div></div>
     </div>
-    {sec_cta(servico="limpeza", label="Falar com a PJ Limpezas", loc="fim-sobre")}
   </div>
 </div></section>
 
@@ -390,7 +374,6 @@ def landing():
   </div>
   {steps_html}
   <div class="pay-row reveal"><span>Formas de pagamento:</span><span class="chip">{ico("zap")}Pix</span><span class="chip">{ico("credit-card")}Cartão</span><span class="chip">{ico("banknote")}Dinheiro</span></div>
-  {sec_cta(label="Agendar uma limpeza", loc="fim-como-funciona")}
 </div></section>
 
 <section class="section" id="area-de-atendimento"><div class="container split">
@@ -398,7 +381,6 @@ def landing():
     <span class="eyebrow">{ico("map-pin")}Área de atendimento</span>
     <h2 class="h2 mt-4">Base em Jaraguá do Sul. <span class="grad">Atendimento em 14 cidades.</span></h2>
     <p class="lead mt-5">A PJ Limpezas tem base em <strong style="color:#fff">Jaraguá do Sul</strong> e atende também <strong style="color:#fff">Joinville</strong> e outras 12 cidades do norte e do litoral norte de Santa Catarina. A equipe vai até o imóvel: não há atendimento em endereço físico.</p>
-    {sec_cta(loc="fim-area")}
   </div>
   <div class="glass panel reveal">{cities}</div>
 </div></section>
@@ -417,7 +399,6 @@ def landing():
       <h2 class="h2">Tire suas dúvidas</h2>
     </div>
     {faq_html(FAQ)}
-    {sec_cta(label="Ainda tem dúvida? Fale no WhatsApp", loc="fim-faq")}
   </div>
 </div></section>
 
@@ -426,11 +407,10 @@ def landing():
     <span class="eyebrow">{ico("message-circle-more")}Contato e orçamento</span>
     <h2 class="h2 mt-4">Peça seu <span class="grad">orçamento</span></h2>
     <p class="lead mt-5">Preencha o formulário e a conversa abre no WhatsApp com os seus dados, ou fale direto com a PJ Limpezas.</p>
+    <div class="btn-row mt-6"><a class="btn btn-primary" href="{wa()}" target="_blank" rel="noopener" data-loc="contato">{WA_SVG}Pedir orçamento no WhatsApp</a></div>
     <ul class="contact-list mt-6">
-      <li>{WA_SVG.replace('<svg ', '<svg class="ico" ')}<div><b>WhatsApp</b><a href="{wa()}" target="_blank" rel="noopener" data-loc="contato">{CO['tel']}</a></div></li>
-      <li>{ico("phone")}<div><b>Telefone</b><a href="tel:{CO['tel_e164']}" data-loc="contato">{CO['tel']}</a></div></li>
-      <li>{ico("clock")}<div><b>Horário</b><span>Todos os dias, 07:00 às 18:00, com agendamento<br><small>Fechado em 24/12, 25/12, 31/12 e 01/01</small></span></div></li>
-      <li>{ico("wallet")}<div><b>Pagamento</b><span>Pix, cartão e dinheiro</span></div></li>
+      <li>{ico("phone")}<div><b>WhatsApp e telefone</b><a href="tel:{CO['tel_e164']}" data-loc="contato">{CO['tel']}</a></div></li>
+      <li>{ico("clock")}<div><b>Horário de atendimento</b><span>Todos os dias, das 07:00 às 18:00, com agendamento</span></div></li>
       <li>{ico("mail")}<div><b>E-mail</b><a href="mailto:{CO['email']}" data-loc="contato">{CO['email']}</a></div></li>
       <li>{ico("instagram")}<div><b>Instagram</b><a href="{CO['insta']}" target="_blank" rel="noopener">{CO['insta_user']}</a></div></li>
     </ul>
@@ -499,7 +479,6 @@ def llms_txt():
          f"- Site: {DOMAIN}/",
          f"- Instagram: {CO['insta']} ({CO['insta_user']})",
          "- Horário: todos os dias, das 07:00 às 18:00, com agendamento",
-         "- Fechado: 24/12, 25/12, 31/12 e 01/01",
          "- Pagamento: Pix, cartão e dinheiro",
          "- Orçamento: individual, por obra ou serviço; não há tabela de preços e não é cobrado por metro quadrado",
          "- Avaliações: nota 4,9 no Google, 107 avaliações",

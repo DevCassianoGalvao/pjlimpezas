@@ -15,7 +15,6 @@
 - Site: https://www.pjlimpezas.com.br/
 - Instagram: https://www.instagram.com/posobrajaragua/ (@posobrajaragua)
 - Horário: todos os dias, das 07:00 às 18:00, com agendamento
-- Fechado: 24/12, 25/12, 31/12 e 01/01
 - Pagamento: Pix, cartão e dinheiro
 - Orçamento: individual, por obra ou serviço; não há tabela de preços e não é cobrado por metro quadrado
 - Avaliações: nota 4,9 no Google, 107 avaliações
@@ -37,6 +36,7 @@
 
 ## Seções da página
 - [Serviços](https://www.pjlimpezas.com.br/#servicos)
+- [Antes e depois](https://www.pjlimpezas.com.br/#antes-e-depois)
 - [Sobre](https://www.pjlimpezas.com.br/#sobre)
 - [Como funciona](https://www.pjlimpezas.com.br/#como-funciona)
 - [Área de atendimento](https://www.pjlimpezas.com.br/#area-de-atendimento)

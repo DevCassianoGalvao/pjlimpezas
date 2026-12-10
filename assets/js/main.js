@@ -59,8 +59,11 @@
     r.addEventListener("input", upd); upd();
   });
 
-  // Revelar ao rolar
+  // Revelar ao rolar (o que já está acima ou dentro da tela aparece na hora, inclusive ao recarregar no meio da página)
   var els = document.querySelectorAll(".reveal");
+  var vh = window.innerHeight;
+  els.forEach(function (el) { if (el.getBoundingClientRect().top < vh) el.classList.add("in"); });
+  window.addEventListener("pageshow", function () { els.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in"); }); });
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
@@ -88,6 +91,18 @@
     track("form_submit", { form_name: "orcamento", servico: f.get("servico"), cidade: f.get("cidade") });
     window.open("https://wa.me/5547999450287?text=" + encodeURIComponent(msg), "_blank", "noopener");
   });
+
+  // Botão flutuante some quando o contato, o formulário ou o rodapé estão na tela
+  var fab = document.querySelector(".wa-float");
+  var zones = document.querySelectorAll("#contato, .footer, .hero .btn-row");
+  if (fab && zones.length && "IntersectionObserver" in window) {
+    var vis = new Set();
+    var zio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) vis.add(en.target); else vis.delete(en.target); });
+      fab.classList.toggle("is-hidden", vis.size > 0);
+    }, { threshold: 0 });
+    zones.forEach(function (z) { zio.observe(z); });
+  }
 
   // Ano no rodapé
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });

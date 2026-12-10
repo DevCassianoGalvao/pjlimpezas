@@ -17,5 +17,5 @@ cp -a dist/. ..            # copia o resultado para a raiz do repositório
 ```
 
 ## Pendências
-- Mais fotos: 5 vídeos do Instagram acima de 10 MB ainda não foram aproveitados.
+- Validação final das descrições dos 9 serviços pela cliente.
 - ID do Google Tag Manager (snippet comentado no `<head>`).
