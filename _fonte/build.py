@@ -186,9 +186,8 @@ def head(title, desc, ld, noindex=False, absolute=False):
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{DOMAIN}/assets/img/og-pj-limpezas.jpg">
 {graph}
-<!-- Google Tag Manager: troque GTM-XXXXXXX pelo ID do contêiner e descomente.
-<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
--->
+<!-- TRAFEGO-HEAD:INICIO -->
+<!-- TRAFEGO-HEAD:FIM -->
 </head>'''
 
 def header(home=""):
@@ -373,7 +372,7 @@ def landing():
     <p class="lead">O atendimento é sempre com agendamento. O orçamento é individual, por obra ou serviço, e depende do tamanho, do que precisa ser feito e da urgência. Não há tabela de preços nem cobrança por metro quadrado.</p>
   </div>
   {steps_html}
-  <div class="pay-row reveal"><span>Formas de pagamento:</span><span class="chip">{ico("zap")}Pix</span><span class="chip">{ico("credit-card")}Cartão</span><span class="chip">{ico("banknote")}Dinheiro</span></div>
+  <div class="pay-row reveal"><span>Formas de pagamento:</span><div class="pay-opts"><span class="chip">{ico("zap")}Pix</span><span class="chip">{ico("credit-card")}Cartão</span><span class="chip">{ico("banknote")}Dinheiro</span></div></div>
 </div></section>
 
 <section class="section" id="area-de-atendimento"><div class="container split">
@@ -444,8 +443,8 @@ def landing():
 '''
     title = "Limpeza Pós-Obra em Jaraguá do Sul | PJ Limpezas"
     desc = "Especialistas em limpeza pós-obra em Jaraguá do Sul/SC. Nota 4,9 no Google. Atendemos 14 cidades, todos os dias das 07h às 18h. Orçamento pelo WhatsApp (47) 99945-0287."
-    return (head(title, desc, ld_graph()) + f'\n<body>\n<div class="atmos" aria-hidden="true"></div>\n{header()}\n<main id="conteudo">{body}</main>\n{footer()}\n'
-            f'<script src="assets/js/main.js" defer></script>\n</body>\n</html>\n')
+    return (head(title, desc, ld_graph()) + f'\n<body>\n<!-- TRAFEGO-BODY-TOPO:INICIO -->\n<!-- TRAFEGO-BODY-TOPO:FIM -->\n<div class="atmos" aria-hidden="true"></div>\n{header()}\n<main id="conteudo">{body}</main>\n{footer()}\n'
+            f'<script src="assets/js/main.js" defer></script>\n<!-- TRAFEGO-BODY-FIM:INICIO -->\n<!-- TRAFEGO-BODY-FIM:FIM -->\n</body>\n</html>\n')
 
 def page_404():
     home = "/" if MODE == "dist" else "index.html"
@@ -460,7 +459,7 @@ def page_404():
 </div></section>'''
     js = asset("assets/js/main.js", True)
     return (head("Página não encontrada | PJ Limpezas", "A página procurada não existe.", None, noindex=True, absolute=True) +
-            f'\n<body>\n<div class="atmos" aria-hidden="true"></div>\n{header(home)}\n<main id="conteudo">{body}</main>\n{footer(home)}\n<script src="{js}" defer></script>\n</body>\n</html>\n')
+            f'\n<body>\n<!-- TRAFEGO-BODY-TOPO:INICIO -->\n<!-- TRAFEGO-BODY-TOPO:FIM -->\n<div class="atmos" aria-hidden="true"></div>\n{header(home)}\n<main id="conteudo">{body}</main>\n{footer(home)}\n<script src="{js}" defer></script>\n<!-- TRAFEGO-BODY-FIM:INICIO -->\n<!-- TRAFEGO-BODY-FIM:FIM -->\n</body>\n</html>\n')
 
 # ---------------------------------------------------------------- arquivos SEO/GEO
 def llms_txt():
@@ -544,6 +543,8 @@ def write(path, content):
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
 shutil.copytree(SRC, OUT)
+if MODE != "dist":
+    shutil.rmtree(os.path.join(OUT, "admin"), ignore_errors=True)
 write("index.html", landing())
 write("404.html", page_404())
 if MODE == "dist":

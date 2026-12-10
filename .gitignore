@@ -2,3 +2,10 @@ node_modules/
 _fonte/dist/
 _fonte/preview/
 .DS_Store
+# senha do painel e dados gerados no servidor
+admin/config.php
+_fonte/site/admin/config.php
+admin/data/*
+!admin/data/.htaccess
+_fonte/site/admin/data/*
+!_fonte/site/admin/data/.htaccess

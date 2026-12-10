@@ -569,3 +569,9 @@ section[id]{scroll-margin-top:112px}
 @media (max-width:1520px){.header .brand-text span{display:none}}
 @media (max-width:1380px){.nav a{padding:10px 8px;font-size:.875rem}}
 @media (max-width:1180px){.nav a[href="#antes-e-depois"],.nav a[href="#faq"]{display:none}}
+/* card de avaliações não fica preso sobre o FAQ no celular */
+@media (max-width:920px){.rating-card{position:relative;top:auto}}
+/* formas de pagamento: rótulo em cima, as três opções juntas */
+.pay-row .pay-opts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){.pay-row{flex-direction:column;align-items:flex-start;gap:12px}.pay-row > span{margin-right:0}}
+@media (max-width:560px){.pay-row{padding:16px}.pay-row .pay-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.pay-row .pay-opts .chip{justify-content:center;padding:9px 6px;font-size:.875rem;gap:6px}}
