@@ -506,3 +506,7 @@ ol.steps{list-style:none;margin:0;padding:0}
 .nav a[aria-current]{color:#fff;background:rgba(255,255,255,.08)}
 .faq-wrap>*,.split>*,.hero-grid>*,.footer-grid>*{min-width:0}
 @media (max-width:920px){.hero .spark{display:none}}
+.fc-1{left:auto;right:-4%;top:5%}
+@media (max-width:520px){.fc-1{right:0}}
+.float-card{background:linear-gradient(145deg,rgba(6,20,80,.72),rgba(6,20,80,.5))}
+@media (max-width:520px){.fc-1{top:50%;right:0}.fc-2{display:none}}
