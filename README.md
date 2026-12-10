@@ -17,5 +17,5 @@ cp -a dist/. ..            # copia o resultado para a raiz do repositório
 ```
 
 ## Pendências
-- Fotos reais de antes/depois do Instagram @posobrajaragua (espaços marcados com `data-foto`).
+- Mais fotos: 5 vídeos do Instagram acima de 10 MB ainda não foram aproveitados.
 - ID do Google Tag Manager (snippet comentado no `<head>`).

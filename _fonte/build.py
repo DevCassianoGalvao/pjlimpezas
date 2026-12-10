@@ -276,6 +276,14 @@ def landing():
     svc_opts = "".join(f'<option value="{e(n)}">{e(n)}</option>' for _, n, _, _ in SERVICOS)
     city_opts = "".join(f"<option>{c}</option>" for c in CIDADES)
 
+    GALERIA = [
+        ("limpeza-pos-obra-apartamento-sala", 600, "Sala de jantar de apartamento após limpeza pós-obra", "Apartamento · pós-obra"),
+        ("limpeza-pos-obra-casa-piso", 540, "Casa com piso porcelanato e escada limpos pela PJ Limpezas", "Casa · pisos e escada"),
+        ("limpeza-pos-obra-loja-comercial", 600, "Fachada de vidro de loja comercial limpa pela PJ Limpezas", "Loja comercial"),
+        ("limpeza-comercial-cozinha-industrial", 600, "Cozinha industrial limpa pela PJ Limpezas", "Cozinha industrial"),
+        ("limpeza-pos-obra-terraco", 540, "Terraço com piso e guarda-corpo de vidro limpos pela PJ Limpezas", "Terraço"),
+    ]
+    gallery = "".join(f'<li class="reveal"><figure><img src="assets/img/{f}.webp" width="{w}" height="{w*5//4}" loading="lazy" decoding="async" alt="{e(alt)}"><figcaption>{e(cap)}</figcaption></figure></li>' for f, w, alt, cap in GALERIA)
     hero_img = (f'<img src="assets/img/limpeza-pos-obra-jaragua-do-sul.webp" srcset="assets/img/limpeza-pos-obra-jaragua-do-sul-560.webp 560w, assets/img/limpeza-pos-obra-jaragua-do-sul.webp 900w" '
                 f'sizes="(max-width: 920px) 90vw, 520px" width="900" height="1350" fetchpriority="high" decoding="async" '
                 f'alt="Profissional de limpeza usando vaporizador em janela de vidro durante limpeza pós-obra">')
@@ -332,7 +340,19 @@ def landing():
     <p class="muted mt-4">Para proprietários, construtoras, engenheiros, arquitetos e imobiliárias, em imóveis residenciais e comerciais.</p>
     <div class="btn-row mt-6"><a class="btn btn-primary" href="{wa('limpeza pós-obra')}" target="_blank" rel="noopener" data-loc="pos-obra">{WA_SVG}Orçar limpeza pós-obra</a></div>
   </div>
-  <figure class="reveal" style="margin:0">{compare("pos-obra-destaque")}<figcaption class="muted mt-4" style="font-size:.9375rem">Antes e depois de limpeza pós-obra · trabalhos publicados em <a href="{CO['insta']}" target="_blank" rel="noopener" style="color:var(--aqua);font-weight:700">{CO['insta_user']}</a></figcaption></figure>
+  <figure class="real-photo reveal">
+    <img src="assets/img/limpeza-pos-obra-apartamento-cozinha.webp" width="720" height="900" loading="lazy" decoding="async" alt="Cozinha e sala de jantar de apartamento após limpeza pós-obra da PJ Limpezas, com piso brilhando">
+    <figcaption><span class="chip is-main">{ico("sparkles")}Resultado real</span>Apartamento após a limpeza pós-obra da PJ Limpezas</figcaption>
+  </figure>
+</div></section>
+
+<section class="section" id="trabalhos" style="padding-top:0"><div class="container">
+  <div class="section-head reveal">
+    <span class="eyebrow">{ico("images")}Trabalhos reais</span>
+    <h2 class="h2">Resultados que falam <span class="grad">por si</span></h2>
+    <p class="lead">Imóveis entregues pela equipe da PJ Limpezas. Veja mais no Instagram <a href="{CO['insta']}" target="_blank" rel="noopener" style="color:var(--aqua);font-weight:700">{CO['insta_user']}</a>.</p>
+  </div>
+  <ul class="gallery-real">{gallery}</ul>
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="container">
